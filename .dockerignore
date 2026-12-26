@@ -1,0 +1,5 @@
+# On n'envoie à Docker que les fichiers utiles à l'image.
+*
+!requirements.txt
+!app
+**/__pycache__
