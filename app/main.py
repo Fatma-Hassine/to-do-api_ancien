@@ -1,4 +1,4 @@
-"""API To-Do List : ajouter et afficher des tâches."""
+"""API To-Do List : ajouter, afficher, modifier et supprimer des tâches."""
 
 from itertools import count
 
@@ -51,3 +51,24 @@ async def list_tasks() -> list[Task]:
 async def get_task(task_id: int) -> Task:
     """Renvoie une seule tâche."""
     return find_task(task_id)
+
+
+@app.put("/tasks/{task_id}")
+async def update_task(task_id: int, data: TaskIn) -> Task:
+    """Remplace le contenu d'une tâche, sans changer son identifiant."""
+    find_task(task_id)
+    tasks[task_id] = Task(id=task_id, **data.model_dump())
+    return tasks[task_id]
+
+
+@app.delete("/tasks/{task_id}", status_code=204)
+async def delete_task(task_id: int) -> None:
+    """Supprime une tâche. La réponse n'a pas de contenu."""
+    find_task(task_id)
+    del tasks[task_id]
+
+
+@app.get("/health")
+async def health() -> dict[str, str]:
+    """Indique que l'API fonctionne."""
+    return {"status": "ok"}
